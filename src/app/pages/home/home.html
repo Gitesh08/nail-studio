@@ -1,0 +1,61 @@
+<div class="home-assembly">
+    <app-hero-slider></app-hero-slider>
+    <app-editorial-marquee></app-editorial-marquee>
+    <app-services-edit id="services"></app-services-edit>
+
+    <app-split-promo id="about" title="Our Kind of Perfect"
+        description="Immerse yourself in a serene environment where every detail caters to your well-being. We combine precision artistry with premium products to deliver unparalleled results."
+        buttonText="Discover More"
+        imageSrc="https://images.unsplash.com/photo-1596178065887-1198b6148b2b?q=80&w=2670&auto=format&fit=crop"
+        imageAlt="Spa Interior">
+    </app-split-promo>
+
+    <app-split-promo title="Pristine Ingredients"
+        description="We believe luxury is a reflection of quality. Our salon exclusively uses non-toxic, cruelty-free, and nourishing ingredients to keep your natural nails incredibly healthy."
+        buttonText="Read Our Philosophy"
+        imageSrc="https://images.unsplash.com/photo-1633681926022-84c23e8cb2d6?q=80&w=2574&auto=format&fit=crop"
+        imageAlt="High quality polishes" [reverseLayout]="true">
+    </app-split-promo>
+
+    @defer (on viewport) {
+    <app-media-highlights></app-media-highlights>
+    } @placeholder {
+    <div style="min-height: 50vh;"></div>
+    }
+
+    @defer (on viewport) {
+    <app-as-seen-in></app-as-seen-in>
+    } @placeholder {
+    <div style="min-height: 20vh;"></div>
+    }
+
+    @defer (on viewport) {
+    <app-services-page></app-services-page>
+    } @placeholder {
+    <div style="min-height: 80vh;"></div>
+    }
+
+    @defer (on viewport) {
+    <app-lookbook></app-lookbook>
+    } @placeholder {
+    <div style="min-height: 80vh;"></div>
+    }
+
+    @defer (on viewport) {
+    <app-tutorials></app-tutorials>
+    } @placeholder {
+    <div style="min-height: 40vh;"></div>
+    }
+
+    @defer (on viewport) {
+    <app-faq id="faq"></app-faq>
+    } @placeholder {
+    <div style="min-height: 50vh;"></div>
+    }
+
+    @defer (on viewport) {
+    <app-locations-page id="locations"></app-locations-page>
+    } @placeholder {
+    <div style="min-height: 80vh;"></div>
+    }
+</div>

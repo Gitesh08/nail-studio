@@ -1,0 +1,15 @@
+<div class="lookbook-grid">
+    <div class="lookbook-item" *ngFor="let img of displayedImages; let i = index" (click)="onImageClick(img)">
+        <div class="lookbook-item__wrapper">
+            <img [src]="img.url" [alt]="img.alt" loading="lazy">
+            <div class="lookbook-item__overlay">
+                <span>View</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Mobile-only Explore All button -->
+<div class="lookbook-grid__expand" *ngIf="!showAll()">
+    <button class="btn-expand" (click)="navigateToLookbook()">Explore Full Lookbook</button>
+</div>

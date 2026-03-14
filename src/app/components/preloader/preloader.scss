@@ -1,0 +1,33 @@
+@import '../../../styles/mixins';
+
+.preloader {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 9999;
+    background-color: var(--color-bg); // Cream background
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+
+    &__logo {
+        font-family: var(--font-primary);
+        font-size: var(--text-3xl);
+        color: var(--color-gold);
+        font-weight: 700;
+        letter-spacing: 4px;
+        animation: pulse 1.5s infinite ease-in-out alternate;
+    }
+}
+
+@keyframes pulse {
+    0% {
+        opacity: 0.6;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}

@@ -1,0 +1,131 @@
+@import '../../../styles/mixins';
+
+.media-highlights {
+    @include container;
+    padding: var(--spacing-2xl) var(--spacing-md);
+
+    &.portfolio-mode {
+        padding-top: var(--spacing-md); // Strip excess spacing since Hero sits above
+    }
+
+    &__header {
+        text-align: center;
+        margin-bottom: var(--spacing-xl);
+
+        h2 {
+            font-size: var(--text-4xl);
+            color: var(--color-text);
+            letter-spacing: 1px;
+            margin-bottom: var(--spacing-xs);
+        }
+
+        p {
+            color: rgba(43, 41, 39, 0.7);
+            font-size: var(--text-base);
+        }
+    }
+
+    &__grid {
+        // Mobile: CSS column masonry (Pinterest-style, no JS needed)
+        columns: 3;
+        column-gap: 4px;
+        orphans: 1;
+        widows: 1;
+
+        // Desktop: fluid CSS Grid
+        @include md {
+            columns: unset;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--spacing-xl);
+        }
+    }
+
+    &__expand {
+        text-align: center;
+        margin-top: var(--spacing-lg);
+        display: block;
+
+        .btn-expand {
+            background: transparent;
+            border: 1px solid var(--color-text);
+            color: var(--color-text);
+            padding: var(--spacing-sm) var(--spacing-xl);
+            font-family: var(--font-secondary);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+
+            &:hover {
+                background: var(--color-text);
+                color: var(--color-bg);
+            }
+        }
+    }
+}
+
+.highlight-card {
+    width: 100%;
+    aspect-ratio: 1 / 1; // Tight squares for mobile 3-col grid
+    overflow: hidden;
+    border-radius: 0; // Flush for editorial grid feel
+    cursor: pointer;
+    display: inline-block; // Required for CSS column masonry to work
+    break-inside: avoid; // Prevent images being split across columns
+
+    @include md {
+        border-radius: 4px;
+        display: block;
+        aspect-ratio: 1 / 1;
+    }
+
+    &__img-wrapper {
+        position: relative;
+        width: 100%;
+        height: 100%;
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+    }
+
+    &__overlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(43, 41, 39, 0.4);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        transition: opacity 0.4s ease;
+
+        span {
+            color: var(--color-bg);
+            font-family: var(--font-primary);
+            font-size: var(--text-xl);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transform: translateY(20px);
+            transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+    }
+
+    &:hover {
+        img {
+            transform: scale(1.08); // Slight zoom on hover locally
+        }
+
+        .highlight-card__overlay {
+            opacity: 1;
+
+            span {
+                transform: translateY(0); // Slide up text
+            }
+        }
+    }
+}

@@ -1,0 +1,70 @@
+@import '../../../../styles/mixins';
+
+.service-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-2xl);
+}
+
+.service-row {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--spacing-md);
+    padding: var(--spacing-lg);
+    background: var(--color-white);
+    border-radius: 8px;
+    border: 1px solid rgba(43, 41, 39, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+    // Default invis for GSAP ScrollTrigger.batch to pick up
+    opacity: 0;
+
+    @include md {
+        flex-direction: row;
+        align-items: center;
+    }
+
+    &:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 30px rgba(43, 41, 39, 0.08);
+    }
+
+    &__info {
+        flex: 1;
+
+        h3 {
+            font-size: var(--text-xl);
+            color: var(--color-text);
+            font-family: var(--font-primary);
+            margin-bottom: var(--spacing-xs);
+        }
+
+        p {
+            color: rgba(43, 41, 39, 0.7);
+            font-size: var(--text-sm);
+            line-height: 1.5;
+            max-width: 600px;
+        }
+    }
+
+    &__meta {
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-xl);
+
+        .duration {
+            font-size: var(--text-sm);
+            color: rgba(43, 41, 39, 0.6);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .price {
+            font-size: var(--text-lg);
+            font-weight: 600;
+            color: var(--color-gold);
+        }
+    }
+}

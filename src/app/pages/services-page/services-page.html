@@ -1,0 +1,18 @@
+<section class="services-page">
+    <div class="services-page__header">
+        <h1>Our Services</h1>
+        <p>Discover a comprehensive menu of restorative and beautifying treatments.</p>
+    </div>
+
+    <div class="services-page__filters">
+        <button *ngFor="let cat of categories" class="filter-btn" [class.active]="activeCategory() === cat"
+            (click)="setCategory(cat)">
+            {{ cat }}
+        </button>
+    </div>
+
+    <div class="services-page__content">
+        <!-- Inject Dumb component and pass Reactive Signal payload -->
+        <app-service-list [services]="filteredServices()"></app-service-list>
+    </div>
+</section>

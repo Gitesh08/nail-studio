@@ -1,0 +1,95 @@
+@use 'styles/variables' as *;
+@use 'styles/mixins' as *;
+
+:root {
+    --font-primary: #{$font-primary};
+    --font-secondary: #{$font-secondary};
+
+    --color-bg: #{$color-bg};
+    --color-text: #{$color-text};
+    --color-primary: #{$color-primary};
+    --color-gold: #{$color-gold};
+    --color-white: #{$color-white};
+
+    --text-xs: #{$text-xs};
+    --text-sm: #{$text-sm};
+    --text-base: #{$text-base};
+    --text-lg: #{$text-lg};
+    --text-xl: #{$text-xl};
+    --text-2xl: #{$text-2xl};
+    --text-3xl: #{$text-3xl};
+    --text-4xl: #{$text-4xl};
+    --text-5xl: #{$text-5xl};
+
+    --spacing-xs: #{$spacing-xs};
+    --spacing-sm: #{$spacing-sm};
+    --spacing-md: #{$spacing-md};
+    --spacing-lg: #{$spacing-lg};
+    --spacing-xl: #{$spacing-xl};
+    --spacing-2xl: #{$spacing-2xl};
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-secondary);
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+// Quiet Luxury Custom Cursor override
+@media (pointer: fine) {
+    * {
+        cursor: none;
+    }
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-primary);
+    font-weight: 500;
+    margin-bottom: var(--spacing-sm);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    background: none;
+}
+
+// Global Luxury Scrollbar overrides
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--color-bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(194, 166, 121, 0.4);
+    border-radius: 4px;
+    transition: background 0.3s ease;
+
+    &:hover {
+        background: var(--color-gold);
+    }
+}

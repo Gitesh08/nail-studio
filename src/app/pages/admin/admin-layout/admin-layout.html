@@ -1,0 +1,102 @@
+<div class="admin-shell">
+
+    <!-- Mobile sidebar backdrop -->
+    @if (!sidebarCollapsed()) {
+    <div class="sidebar-backdrop" (click)="toggleSidebar()"></div>
+    }
+
+    <!-- Sidebar -->
+    <aside class="admin-sidebar" [class.collapsed]="sidebarCollapsed()">
+        <div class="sidebar-header">
+            <img src="assets/vnailed-logo.svg" alt="Nail Studio" class="sidebar-logo" />
+            @if (!sidebarCollapsed()) {
+            <div class="sidebar-brand-text">
+                <span class="brand-name">Nail Studio</span>
+                <span class="brand-role">Admin Portal</span>
+            </div>
+            }
+        </div>
+
+        <nav class="sidebar-nav">
+            @if (!sidebarCollapsed()) {
+            <div class="nav-section-label">Navigation</div>
+            }
+            <ul>
+                <li>
+                    <a routerLink="/admin/dashboard" routerLinkActive="active"
+                        [title]="sidebarCollapsed() ? 'Dashboard' : ''" (click)="closeSidebarOnMobile()">
+                        <span class="nav-icon"><i class="pi pi-th-large"></i></span>
+                        <span class="nav-label">Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a routerLink="/admin/appointments" routerLinkActive="active"
+                        [title]="sidebarCollapsed() ? 'Appointments' : ''" (click)="closeSidebarOnMobile()">
+                        <span class="nav-icon"><i class="pi pi-calendar"></i></span>
+                        <span class="nav-label">Appointments</span>
+                        @if (!sidebarCollapsed() && pendingCount() > 0) {
+                        <span class="nav-badge">{{ pendingCount() }}</span>
+                        }
+                    </a>
+                </li>
+                <li>
+                    <a routerLink="/admin/content" routerLinkActive="active"
+                        [title]="sidebarCollapsed() ? 'Media & Content' : ''" (click)="closeSidebarOnMobile()">
+                        <span class="nav-icon"><i class="pi pi-images"></i></span>
+                        <span class="nav-label">Media & Content</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="sidebar-footer">
+            <button class="collapse-btn" (click)="toggleSidebar()"
+                [title]="sidebarCollapsed() ? 'Expand sidebar' : 'Collapse sidebar'">
+                <i class="pi" [class.pi-chevron-left]="!sidebarCollapsed()"
+                    [class.pi-chevron-right]="sidebarCollapsed()"></i>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main column -->
+    <main class="admin-main">
+
+        <!-- Topbar -->
+        <header class="admin-topbar">
+            <div class="topbar-left">
+                <button class="mobile-menu-btn" (click)="toggleSidebar()" aria-label="Toggle menu">
+                    <i class="pi pi-bars"></i>
+                </button>
+                <div class="breadcrumb">
+                    <span class="breadcrumb-root">Admin</span>
+                    <i class="pi pi-angle-right"></i>
+                    <span class="breadcrumb-current">{{ currentPageTitle() }}</span>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <div class="user-chip">
+                    <div class="user-avatar"><span>{{ userInitial() }}</span></div>
+                    <div class="user-info">
+                        <span class="user-name">Administrator</span>
+                        <span class="user-email-label">{{ userEmail() }}</span>
+                    </div>
+                </div>
+                <button class="btn-text" (click)="resetPassword()" title="Send password reset email">
+                    <i class="pi pi-key"></i>
+                    <span>Reset Password</span>
+                </button>
+                <button class="btn-logout" (click)="onLogout()">
+                    <i class="pi pi-sign-out"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Scrollable child view area -->
+        <section class="admin-content-area">
+            <router-outlet></router-outlet>
+        </section>
+    </main>
+</div>
+<p-toast position="bottom-right"></p-toast>

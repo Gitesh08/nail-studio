@@ -1,0 +1,38 @@
+$font-primary: 'Playfair Display', serif;
+$font-secondary: 'Inter', sans-serif;
+
+$color-bg: #FAF7F2;
+$color-text: #2B2927;
+$color-primary: #F4EBE6;
+$color-gold: #C2A679;
+$color-white: #FFFFFF;
+
+@use "sass:math";
+
+@function clamp-calc($min-vw, $max-vw, $min-size, $max-size) {
+  $min-vw-rem: math.div($min-vw, 16);
+  $max-vw-rem: math.div($max-vw, 16);
+  $min-size-rem: math.div($min-size, 16);
+  $max-size-rem: math.div($max-size, 16);
+  $slope: math.div($max-size-rem - $min-size-rem, $max-vw-rem - $min-vw-rem);
+  $y-axis-int: -1 * $min-vw-rem * $slope + $min-size-rem;
+  @return clamp(#{$min-size-rem}rem, #{$y-axis-int}rem + #{$slope * 100}vw, #{$max-size-rem}rem);
+}
+
+// Fluid Sizes
+$text-xs: clamp-calc(320, 1440, 12, 14);
+$text-sm: clamp-calc(320, 1440, 14, 16);
+$text-base: clamp-calc(320, 1440, 16, 18);
+$text-lg: clamp-calc(320, 1440, 18, 22);
+$text-xl: clamp-calc(320, 1440, 24, 32);
+$text-2xl: clamp-calc(320, 1440, 32, 48);
+$text-3xl: clamp-calc(320, 1440, 40, 64);
+$text-4xl: clamp-calc(320, 1440, 48, 80);
+$text-5xl: clamp-calc(320, 1440, 64, 120);
+
+$spacing-xs: clamp-calc(320, 1440, 4, 8);
+$spacing-sm: clamp-calc(320, 1440, 8, 16);
+$spacing-md: clamp-calc(320, 1440, 16, 24);
+$spacing-lg: clamp-calc(320, 1440, 24, 48);
+$spacing-xl: clamp-calc(320, 1440, 48, 80);
+$spacing-2xl: clamp-calc(320, 1440, 80, 160);

@@ -1,0 +1,9 @@
+@if (config.waxSeal().enabled && !isDismissed) {
+<div class="wax-seal" [class.expanded]="isHovered" (mouseenter)="isHovered = true" (mouseleave)="isHovered = false">
+    <div class="wax-seal__monogram">V</div>
+    <div class="wax-seal__content">
+        <span class="wax-seal__text">{{ config.waxSeal().text }}</span>
+        <button class="wax-seal__btn" (click)="dismiss()">✕</button>
+    </div>
+</div>
+}

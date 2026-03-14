@@ -1,0 +1,34 @@
+<section class="lookbook-page">
+    <div class="lookbook-page__header">
+        <h1>The Lookbook</h1>
+        <p>Explore our seasonal collections, editorial shoots, and timeless classics.</p>
+    </div>
+
+    <div class="lookbook-page__filters">
+        <button *ngFor="let cat of categories" class="filter-btn" [class.active]="activeCategory() === cat"
+            (click)="setCategory(cat)">
+            {{ cat }}
+        </button>
+    </div>
+
+    <div class="lookbook-page__content">
+        <!-- Inject Dumb Component -> Passes events UP to open the lightbox -->
+        <app-lookbook-grid [images]="filteredImages()" (imageClick)="openLightbox($event)">
+        </app-lookbook-grid>
+    </div>
+
+    <!-- PrimeNG Lightbox Integration -->
+    <p-dialog [(visible)]="displayLightbox" [modal]="true" [dismissableMask]="true" [showHeader]="false"
+        [draggable]="false" [resizable]="false" styleClass="luxury-lightbox" (onHide)="closeLightbox()">
+
+        <div class="lightbox-content" *ngIf="selectedImage()">
+            <button class="close-btn" (click)="closeLightbox()">✕</button>
+            <img [src]="selectedImage()?.url" [alt]="selectedImage()?.alt">
+            <div class="lightbox-caption">
+                <h3>{{ selectedImage()?.category }} Collection</h3>
+            </div>
+        </div>
+
+    </p-dialog>
+
+</section>

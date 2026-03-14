@@ -1,0 +1,35 @@
+<section class="hero-slider" #sliderContainer>
+
+    <div class="hero-slider__track">
+        <div class="hero-slider__slide" *ngFor="let slide of slides; let i = index" [class.active]="i === activeIndex">
+
+            <div class="hero-slider__bg-wrapper">
+                <img class="hero-slider__bg" #slideBg [src]="slide.image" [attr.fetchpriority]="i === 0 ? 'high' : null"
+                    [attr.loading]="i === 0 ? 'eager' : 'lazy'" alt="Luxury Salon Interior">
+                <div class="hero-slider__overlay"></div>
+            </div>
+
+            <div class="hero-slider__content">
+                <div class="text-reveal">
+                    <h1 class="text-reveal-mask" #textMaskInner>{{ slide.title }}</h1>
+                </div>
+
+                <div class="subtitle-reveal" [class.show]="i === activeIndex">
+                    <p>{{ slide.subtitle }}</p>
+                    <button appMagnetic class="btn-outline" (click)="bookingState.open()">Book Now</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="hero-slider__controls">
+        <button class="control-btn" (click)="prevSlide()" aria-label="Previous Slide">←</button>
+        <div class="hero-slider__dots">
+            <span *ngFor="let dot of slides; let i = index" [class.active]="i === activeIndex"
+                (click)="activeIndex = i; transitionSlide((activeIndex - 1 + slides.length) % slides.length)"></span>
+        </div>
+        <button class="control-btn" (click)="nextSlide()" aria-label="Next Slide">→</button>
+    </div>
+
+</section>

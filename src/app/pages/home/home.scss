@@ -1,0 +1,25 @@
+@import '../../../styles/mixins';
+
+.home-assembly {
+
+    // Apply a consistent architectural rhythm recursively
+    // Allows sections to breathe with consistent spacing on every viewport
+    >* {
+        margin-bottom: var(--spacing-2xl); // Defaults to mobile friendly height
+        display: block; // Prevents generic inline collapses
+
+        @include md {
+            margin-bottom: 8rem; // Scale up for massive desktop rhythm
+        }
+    }
+
+    // Ensure Hero slider perfectly flushes against header without top margin
+    >*:first-child {
+        margin-top: 0;
+    }
+
+    // Strip bottom margin off the absolute final element so footer attaches seamlessly
+    >*:last-child {
+        margin-bottom: 0;
+    }
+}

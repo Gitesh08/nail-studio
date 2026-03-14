@@ -1,0 +1,55 @@
+<nav class="navbar" [ngClass]="{'scrolled': isScrolled, 'menu-open': isMobileMenuOpen}">
+    <div class="navbar__container">
+        <a routerLink="/" class="navbar__logo" style="text-decoration: none; cursor: pointer;">
+            NAIL STUDIO
+        </a>
+
+        <ul class="navbar__links">
+            <li><a routerLink="/">Home</a></li>
+            <li><a routerLink="/" fragment="about">About Us</a></li>
+            <li><a routerLink="/" fragment="services">Services</a></li>
+            <li><a routerLink="/portfolio">Portfolio</a></li>
+            <li><a routerLink="/lookbook">Lookbook</a></li>
+            <li><a routerLink="/" fragment="locations">Contact</a></li>
+
+            <!-- Admin icon — only visible when logged in -->
+            @if (isAdminLoggedIn()) {
+            <li>
+                <a routerLink="/admin/dashboard" class="admin-icon-link" title="Admin Space">
+                    <i class="pi pi-shield"></i>
+                </a>
+            </li>
+            }
+
+            <li><button appMagnetic class="btn-primary" (click)="bookingState.open()">Book Now</button></li>
+        </ul>
+
+        <!-- Mobile Menu Button -->
+        <button class="navbar__mobile-btn" aria-label="Toggle Menu" (click)="toggleMobileMenu()">
+            <span class="line-1"></span>
+            <span class="line-2"></span>
+        </button>
+    </div>
+</nav>
+
+<!-- Full Screen Mobile Overlay -->
+<div class="mobile-menu" [ngClass]="{'open': isMobileMenuOpen}">
+    <ul class="mobile-menu__links">
+        <li><a routerLink="/" (click)="toggleMobileMenu()">Home</a></li>
+        <li><a routerLink="/" fragment="about" (click)="toggleMobileMenu()">About Us</a></li>
+        <li><a routerLink="/" fragment="services" (click)="toggleMobileMenu()">Services</a></li>
+        <li><a routerLink="/portfolio" (click)="toggleMobileMenu()">Portfolio</a></li>
+        <li><a routerLink="/lookbook" (click)="toggleMobileMenu()">Lookbook</a></li>
+        <li><a routerLink="/" fragment="locations" (click)="toggleMobileMenu()">Contact</a></li>
+
+        @if (isAdminLoggedIn()) {
+        <li>
+            <a routerLink="/admin/dashboard" (click)="toggleMobileMenu()" class="admin-space-link">
+                <i class="pi pi-shield"></i> Admin Space
+            </a>
+        </li>
+        }
+
+        <li><button class="btn-primary" (click)="toggleMobileMenu(); bookingState.open()">Book Now</button></li>
+    </ul>
+</div>

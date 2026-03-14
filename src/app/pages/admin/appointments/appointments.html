@@ -1,0 +1,149 @@
+<div class="appts-page">
+
+    <!-- Header -->
+    <div class="appts-header">
+        <div>
+            <h1 class="appts-title">Appointments</h1>
+            <p class="appts-sub">All client bookings — live updates as they come in.</p>
+        </div>
+        <div class="stat-row">
+            <div class="stat-pill all">
+                <span class="s-num">{{ totalCount() }}</span>
+                <span class="s-lbl">Total</span>
+            </div>
+            <div class="stat-pill pending">
+                <span class="s-num">{{ pendingCount() }}</span>
+                <span class="s-lbl">Pending</span>
+            </div>
+            <div class="stat-pill confirmed">
+                <span class="s-num">{{ confirmedCount() }}</span>
+                <span class="s-lbl">Confirmed</span>
+            </div>
+            <div class="stat-pill done">
+                <span class="s-num">{{ completedCount() }}</span>
+                <span class="s-lbl">Done</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Search + Table card -->
+    <div class="table-card">
+
+        <!-- Search bar -->
+        <div class="search-bar">
+            <i class="pi pi-search"></i>
+            <input [(ngModel)]="searchQuery" type="text" placeholder="Search by name, service or phone…"
+                class="search-input" />
+            @if (searchQuery) {
+            <button class="search-clear" (click)="searchQuery = ''">
+                <i class="pi pi-times"></i>
+            </button>
+            }
+        </div>
+
+        <!-- Table wrapper — scrolls horizontally on narrow screens -->
+        <div class="t-wrap">
+            <table class="appts-table">
+                <thead>
+                    <tr>
+                        <th>Client</th>
+                        <th>Service</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Phone</th>
+                        <th>Notes</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (filteredAppointments().length === 0) {
+                    <tr>
+                        <td colspan="7">
+                            <div class="empty-state">
+                                <i class="pi pi-calendar-times"></i>
+                                <p>No appointments found.<br>New bookings will appear here automatically.</p>
+                            </div>
+                        </td>
+                    </tr>
+                    }
+                    @for (appt of filteredAppointments(); track appt.id) {
+                    <tr class="appt-row" [class.row-pending]="appt.status === 'pending'"
+                        [class.row-confirmed]="appt.status === 'confirmed'"
+                        [class.row-completed]="appt.status === 'completed'"
+                        [class.row-cancelled]="appt.status === 'cancelled'">
+
+                        <!-- Client -->
+                        <td class="td-client">
+                            <div class="avatar">{{ getInitials(appt.client_name) }}</div>
+                            <span class="client-name">{{ appt.client_name }}</span>
+                        </td>
+
+                        <!-- Service -->
+                        <td class="td-service">
+                            <span class="service-tag">{{ appt.service_name }}</span>
+                        </td>
+
+                        <!-- Date -->
+                        <td class="td-date">
+                            <span class="date-val">
+                                <i class="pi pi-calendar"></i>
+                                {{ appt.appointment_date | date:'EEE, d MMM y' }}
+                            </span>
+                        </td>
+
+                        <!-- Time -->
+                        <td class="td-time">
+                            <span class="time-val">
+                                <i class="pi pi-clock"></i>
+                                {{ formatTime(appt.appointment_time) }}
+                            </span>
+                        </td>
+
+                        <!-- Phone -->
+                        <td class="td-phone">
+                            <a [href]="'tel:' + appt.client_phone" class="phone-link">
+                                <i class="pi pi-phone"></i>
+                                {{ appt.client_phone }}
+                            </a>
+                        </td>
+
+                        <!-- Notes -->
+                        <td class="td-notes">
+                            @if (appt.additional_notes) {
+                            <span class="note-chip" [title]="appt.additional_notes">
+                                <i class="pi pi-comment"></i>
+                                {{ appt.additional_notes | slice:0:28 }}{{ appt.additional_notes.length > 28 ? '…' : ''
+                                }}
+                            </span>
+                            } @else {
+                            <span class="no-note">—</span>
+                            }
+                        </td>
+
+                        <!-- Status + inline change -->
+                        <td class="td-status">
+                            <div class="status-wrap">
+                                <span class="status-dot" [class]="'dot-' + appt.status"></span>
+                                <select class="status-select" [(ngModel)]="appt.status"
+                                    (change)="onStatusChange(appt, appt.status || 'pending')">
+                                    <option value="pending">Pending</option>
+                                    <option value="confirmed">Confirmed</option>
+                                    <option value="completed">Completed</option>
+                                    <option value="cancelled">Cancelled</option>
+                                </select>
+                            </div>
+                        </td>
+
+                    </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Footer meta -->
+        <div class="table-footer">
+            <span>{{ filteredAppointments().length }} of {{ totalCount() }} appointments</span>
+        </div>
+    </div>
+</div>
+<p-toast position="bottom-right"></p-toast>

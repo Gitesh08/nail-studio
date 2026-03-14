@@ -1,0 +1,162 @@
+<div class="dashboard-home">
+
+    <!-- Welcome Banner -->
+    <div class="welcome-banner">
+        <div class="welcome-text">
+            <h1 class="welcome-title">Welcome back 👋</h1>
+            <p class="welcome-subtitle">Here's what's happening at Nail Studio today.</p>
+        </div>
+        <div class="welcome-actions">
+            <div class="welcome-date">
+                <i class="pi pi-calendar"></i>
+                <span>{{ today() }}</span>
+            </div>
+            <a routerLink="/" target="_blank" class="btn-solid view-site-btn">
+                <i class="pi pi-external-link"></i> View Live Site
+            </a>
+        </div>
+    </div>
+
+    <!-- Stat Cards -->
+    <div class="stats-grid">
+        <div class="stat-card stat-total">
+            <div class="stat-icon-wrap">
+                <i class="pi pi-calendar-plus"></i>
+            </div>
+            <div class="stat-body">
+                <div class="stat-value">{{ totalAppointments() }}</div>
+                <div class="stat-label">Total Bookings</div>
+            </div>
+            <div class="stat-trend up">
+                <i class="pi pi-arrow-up-right"></i>
+                All time
+            </div>
+        </div>
+
+        <div class="stat-card stat-pending">
+            <div class="stat-icon-wrap">
+                <i class="pi pi-clock"></i>
+            </div>
+            <div class="stat-body">
+                <div class="stat-value">{{ pendingAppointments() }}</div>
+                <div class="stat-label">Awaiting Confirmation</div>
+            </div>
+            <div class="stat-trend warn">
+                <i class="pi pi-exclamation-circle"></i>
+                Needs action
+            </div>
+        </div>
+
+        <div class="stat-card stat-confirmed">
+            <div class="stat-icon-wrap">
+                <i class="pi pi-check-circle"></i>
+            </div>
+            <div class="stat-body">
+                <div class="stat-value">{{ confirmedAppointments() }}</div>
+                <div class="stat-label">Confirmed</div>
+            </div>
+            <div class="stat-trend up">
+                <i class="pi pi-thumbs-up"></i>
+                Ready
+            </div>
+        </div>
+
+        <div class="stat-card stat-completed">
+            <div class="stat-icon-wrap">
+                <i class="pi pi-star"></i>
+            </div>
+            <div class="stat-body">
+                <div class="stat-value">{{ completedAppointments() }}</div>
+                <div class="stat-label">Completed</div>
+            </div>
+            <div class="stat-trend up">
+                <i class="pi pi-check"></i>
+                Done
+            </div>
+        </div>
+    </div>
+
+    <!-- Two-column lower grid -->
+    <div class="dashboard-grid">
+
+        <!-- Recent Appointments -->
+        <div class="dash-card recent-bookings-card">
+            <div class="card-header">
+                <h2 class="card-title"><i class="pi pi-list"></i> Recent Appointments</h2>
+                <a routerLink="/admin/appointments" class="card-action-link">View All <i
+                        class="pi pi-arrow-right"></i></a>
+            </div>
+            <div class="card-body">
+                @if (recentAppointments().length === 0) {
+                <div class="empty-state">
+                    <i class="pi pi-inbox"></i>
+                    <p>No appointments yet.<br>New bookings will appear here.</p>
+                </div>
+                } @else {
+                <ul class="booking-list">
+                    @for (appt of recentAppointments(); track appt.id) {
+                    <li class="booking-item">
+                        <div class="booking-avatar">
+                            {{ appt.client_name.charAt(0).toUpperCase() }}
+                        </div>
+                        <div class="booking-info">
+                            <span class="booking-name">{{ appt.client_name }}</span>
+                            <span class="booking-service">{{ appt.service_name }}</span>
+                        </div>
+                        <div class="booking-meta">
+                            <span class="booking-date">{{ appt.appointment_date | date: 'MMM d' }}</span>
+                            <span class="booking-badge" [class]="'badge-' + appt.status">{{ appt.status }}</span>
+                        </div>
+                    </li>
+                    }
+                </ul>
+                }
+            </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="dash-card quick-links-card">
+            <div class="card-header">
+                <h2 class="card-title"><i class="pi pi-bolt"></i> Quick Actions</h2>
+            </div>
+            <div class="card-body">
+                <div class="quick-links">
+                    <a routerLink="/admin/appointments" class="quick-link">
+                        <div class="ql-icon"><i class="pi pi-calendar"></i></div>
+                        <div class="ql-text">
+                            <strong>Manage Appointments</strong>
+                            <span>Update status, view details</span>
+                        </div>
+                        <i class="pi pi-chevron-right ql-arrow"></i>
+                    </a>
+                    <a routerLink="/admin/content" class="quick-link">
+                        <div class="ql-icon"><i class="pi pi-images"></i></div>
+                        <div class="ql-text">
+                            <strong>Update Gallery</strong>
+                            <span>Swap hero, portfolio & reels</span>
+                        </div>
+                        <i class="pi pi-chevron-right ql-arrow"></i>
+                    </a>
+                    <a routerLink="/" target="_blank" class="quick-link">
+                        <div class="ql-icon"><i class="pi pi-external-link"></i></div>
+                        <div class="ql-text">
+                            <strong>Preview Live Site</strong>
+                            <span>Open the public website</span>
+                        </div>
+                        <i class="pi pi-chevron-right ql-arrow"></i>
+                    </a>
+                </div>
+
+                <div class="status-legend">
+                    <p class="legend-title">Status Key</p>
+                    <div class="legend-items">
+                        <span class="badge-pending">pending</span>
+                        <span class="badge-confirmed">confirmed</span>
+                        <span class="badge-completed">completed</span>
+                        <span class="badge-cancelled">cancelled</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

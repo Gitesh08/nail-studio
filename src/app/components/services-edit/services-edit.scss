@@ -1,0 +1,149 @@
+@import '../../../styles/mixins';
+
+.services-edit {
+    position: relative;
+    background: var(--color-bg);
+    padding: var(--spacing-2xl) 0;
+    overflow: hidden; // Prevent horizontal scrollbar on the body
+
+    &__header {
+        text-align: center;
+        margin-bottom: var(--spacing-xl);
+        padding: 0 var(--spacing-md); // Need padding since not using generic container for the wrapper
+
+        h2 {
+            font-size: var(--text-4xl);
+            color: var(--color-text);
+            letter-spacing: 1px;
+        }
+
+        p {
+            color: rgba(43, 41, 39, 0.7);
+            font-size: var(--text-base);
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        @include lg {
+            padding: 0; // The track handles the padding offsets horizontally now
+        }
+    }
+
+    &__viewport {
+        width: 100vw;
+        overflow: hidden; // GSAP controls horizontal movement via transform X on all sizes
+    }
+
+    &__track {
+        display: flex;
+        flex-wrap: nowrap;
+        width: max-content;
+        padding: 0 var(--spacing-md);
+        gap: var(--spacing-lg);
+
+        @include lg {
+            padding-left: 10vw; // Offset the start on desktop for breathing room
+            padding-right: 10vw;
+            gap: 5vw;
+        }
+    }
+}
+
+.service-card {
+    width: 85vw;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+
+    @media (max-width: 1023px) {
+        scroll-snap-align: center;
+    }
+
+    @include md {
+        width: 50vw;
+    }
+
+    @include lg {
+        width: 35vw; // Approx 3 cards visible on large monitors
+    }
+
+    &__bg {
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        border-radius: 8px;
+        overflow: hidden;
+        position: relative;
+        cursor: pointer;
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        &:hover,
+        &:active {
+            img {
+                transform: scale(1.05);
+            }
+
+            .service-card__overlay {
+                opacity: 1;
+            }
+        }
+    }
+
+    &__overlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(43, 41, 39, 0.6); // Dark overlay
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        transition: opacity 0.5s ease;
+
+        span {
+            color: var(--color-white);
+            font-family: var(--font-primary);
+            font-size: var(--text-xl);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-align: center;
+            padding: 0 var(--spacing-md);
+        }
+    }
+
+    &__info {
+        .sc-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: var(--spacing-xs);
+            gap: 12px;
+
+            h3 {
+                font-size: var(--text-2xl);
+                color: var(--color-text);
+                margin: 0;
+            }
+
+            .sc-price {
+                font-family: var(--font-secondary);
+                font-size: var(--text-base);
+                color: var(--color-gold);
+                font-weight: 500;
+                margin-top: 4px;
+                white-space: nowrap;
+            }
+        }
+
+        p {
+            font-size: var(--text-sm);
+            color: rgba(43, 41, 39, 0.7);
+            line-height: 1.6;
+        }
+    }
+}

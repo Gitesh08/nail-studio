@@ -1,0 +1,19 @@
+<section class="faq-section">
+    <div class="faq-container">
+        <h2 class="faq-title">Frequently Asked Questions</h2>
+        <div class="faq-list">
+            <details class="faq-item" *ngFor="let faq of faqs; let i = index">
+                <summary class="faq-item__question">
+                    <span>{{ faq.question }}</span>
+                    <div class="faq-icon">
+                        <span class="horizontal"></span>
+                        <span class="vertical"></span>
+                    </div>
+                </summary>
+                <div class="faq-item__answer">
+                    <p>{{ faq.answer }}</p>
+                </div>
+            </details>
+        </div>
+    </div>
+</section>

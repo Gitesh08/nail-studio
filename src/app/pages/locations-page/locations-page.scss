@@ -1,0 +1,101 @@
+@import '../../../styles/mixins';
+
+.locations-page {
+    @include container;
+    padding: var(--spacing-2xl) var(--spacing-md);
+
+    &__header {
+        text-align: center;
+        margin-bottom: var(--spacing-2xl);
+
+        h2 {
+            font-size: var(--text-4xl);
+            color: var(--color-text);
+            font-family: var(--font-primary);
+            margin-bottom: var(--spacing-xs);
+        }
+
+        p {
+            color: rgba(43, 41, 39, 0.7);
+            font-size: var(--text-base);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+    }
+
+    &__grid {
+        display: grid;
+        // Semantic scaling grid
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: var(--spacing-xl);
+    }
+}
+
+.location-card {
+    background: var(--color-white);
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid rgba(43, 41, 39, 0.05);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+    display: flex;
+    flex-direction: column;
+
+    &__map {
+        width: 100%;
+        height: 250px;
+        background: #e9ecef; // Placeholder color before map boots
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    }
+
+    &__details {
+        padding: var(--spacing-xl);
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-md);
+        flex: 1; // Stretch to fill height so cards match if text lengths vary
+
+        h3 {
+            font-size: var(--text-2xl);
+            color: var(--color-text);
+            font-family: var(--font-primary);
+            margin-bottom: var(--spacing-xs);
+            border-bottom: 1px solid rgba(43, 41, 39, 0.1);
+            padding-bottom: var(--spacing-sm);
+        }
+
+        .detail-group {
+            strong {
+                display: block;
+                font-size: var(--text-xs);
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                color: var(--color-gold);
+                margin-bottom: 4px;
+            }
+
+            p,
+            ul,
+            a {
+                color: rgba(43, 41, 39, 0.8);
+                font-size: var(--text-sm);
+                line-height: 1.5;
+                text-decoration: none;
+            }
+
+            a:hover {
+                color: var(--color-text);
+            }
+
+            ul {
+                list-style: none;
+                padding: 0;
+                margin: 0;
+            }
+        }
+    }
+}

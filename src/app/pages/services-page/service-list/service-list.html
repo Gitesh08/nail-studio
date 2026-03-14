@@ -1,0 +1,15 @@
+<div class="service-list">
+    <div class="service-row" *ngFor="let service of services; let i = index">
+
+        <div class="service-row__info">
+            <h3>{{ service.name }}</h3>
+            <p>{{ service.description }}</p>
+        </div>
+
+        <div class="service-row__meta">
+            <span class="duration">{{ service.duration }}</span>
+            <span class="price">{{ service.price }}</span>
+        </div>
+
+    </div>
+</div>

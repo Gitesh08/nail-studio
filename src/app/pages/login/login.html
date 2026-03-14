@@ -1,0 +1,77 @@
+<div class="login-wrapper">
+    <p-card class="login-card">
+        <div class="brand-header">
+            <img src="assets/vnailed-logo.svg" alt="Nail Studio" class="logo" />
+            <h2 class="section-title">Admin Portal</h2>
+            <p class="body-text">Sign in to manage salon content and bookings.</p>
+        </div>
+
+        @if (!isForgotPasswordView()) {
+        <form [formGroup]="loginForm" (ngSubmit)="onLogin()" class="auth-form">
+            <div class="form-group">
+                <input type="email" pInputText placeholder="Email Address" formControlName="email"
+                    [class.ng-invalid]="loginForm.get('email')?.invalid && loginForm.get('email')?.touched"
+                    [class.ng-dirty]="loginForm.get('email')?.touched" />
+                @if (loginForm.get('email')?.errors?.['required'] && loginForm.get('email')?.touched) {
+                <small class="p-error">Email is required</small>
+                }
+                @if (loginForm.get('email')?.errors?.['email'] && loginForm.get('email')?.touched) {
+                <small class="p-error">Must be a valid email</small>
+                }
+            </div>
+
+            <div class="form-group">
+                <input type="password" pInputText placeholder="Password" formControlName="password"
+                    [class.ng-invalid]="loginForm.get('password')?.invalid && loginForm.get('password')?.touched"
+                    [class.ng-dirty]="loginForm.get('password')?.touched" />
+                @if (loginForm.get('password')?.errors?.['required'] && loginForm.get('password')?.touched) {
+                <small class="p-error">Password is required</small>
+                }
+            </div>
+
+            <button type="submit" class="btn-primary login-btn" [disabled]="loginForm.invalid || isLoading()">
+                @if (isLoading()) {
+                <i class="pi pi-spin pi-spinner"></i> Authenticating...
+                } @else {
+                Sign In
+                }
+            </button>
+
+            <a href="javascript:void(0)" class="forgot-pwd-link" (click)="toggleView()">
+                Forgot Password?
+            </a>
+        </form>
+        } @else {
+        <!-- Forgot Password View -->
+        <form [formGroup]="resetForm" (ngSubmit)="onResetPassword()" class="auth-form">
+            <p class="body-text reset-instructions">Enter your email and we will send you a secure link to reset your
+                password.</p>
+
+            <div class="form-group">
+                <input type="email" pInputText placeholder="Email Address" formControlName="resetEmail"
+                    [class.ng-invalid]="resetForm.get('resetEmail')?.invalid && resetForm.get('resetEmail')?.touched"
+                    [class.ng-dirty]="resetForm.get('resetEmail')?.touched" />
+                @if (resetForm.get('resetEmail')?.errors?.['required'] && resetForm.get('resetEmail')?.touched) {
+                <small class="p-error">Email is required</small>
+                }
+                @if (resetForm.get('resetEmail')?.errors?.['email'] && resetForm.get('resetEmail')?.touched) {
+                <small class="p-error">Must be a valid email</small>
+                }
+            </div>
+
+            <button type="submit" class="btn-primary login-btn" [disabled]="resetForm.invalid || isLoading()">
+                @if (isLoading()) {
+                <i class="pi pi-spin pi-spinner"></i> Sending...
+                } @else {
+                Send Reset Link
+                }
+            </button>
+
+            <a href="javascript:void(0)" class="forgot-pwd-link return-link" (click)="toggleView()">
+                <i class="pi pi-arrow-left"></i> Back to Login
+            </a>
+        </form>
+        }
+    </p-card>
+</div>
+<p-toast></p-toast>

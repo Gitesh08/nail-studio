@@ -1,0 +1,25 @@
+<section class="media-highlights" id="gallery" [class.portfolio-mode]="isPortfolioPage">
+    <div class="media-highlights__header" *ngIf="!isPortfolioPage">
+        <h2>The Portfolio</h2>
+        <p>A curated collection of our finest artistry.</p>
+    </div>
+
+    <div class="media-highlights__grid" #mediaContainer>
+        <div class="highlight-card" *ngFor="let item of displayedItems">
+            <div class="highlight-card__img-wrapper">
+                <img [src]="item.src" [alt]="item.category" loading="lazy">
+                <div class="highlight-card__overlay">
+                    <span>{{ item.category }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Always-visible CTA to the full Lookbook gallery page -->
+    <div class="media-highlights__expand" *ngIf="!isPortfolioPage">
+        <button class="btn-expand" (click)="navigateToPortfolio()">
+            Explore All Work
+        </button>
+    </div>
+
+</section>

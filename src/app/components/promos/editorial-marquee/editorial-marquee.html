@@ -1,0 +1,13 @@
+@if (config.editorialMarquee().enabled) {
+<div class="editorial-marquee">
+    <div class="editorial-marquee__track">
+        <!-- Duplicate the track for seamless infinite looping -->
+        <div class="editorial-marquee__content">
+            <span *ngFor="let text of items()">{{ text }} <span class="divider">✦</span></span>
+        </div>
+        <div class="editorial-marquee__content" aria-hidden="true">
+            <span *ngFor="let text of items()">{{ text }} <span class="divider">✦</span></span>
+        </div>
+    </div>
+</div>
+}

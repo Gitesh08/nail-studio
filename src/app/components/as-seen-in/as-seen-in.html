@@ -1,0 +1,28 @@
+<section class="as-seen-in">
+    <div class="as-seen-in__header">
+        <h3>As Seen On Instagram</h3>
+        <a href="https://instagram.com" target="_blank" class="instagram-link">@vnailedspa</a>
+    </div>
+
+    <div class="as-seen-in__marquee-container" (mouseenter)="pauseMarquee()" (mouseleave)="resumeMarquee()">
+        <div class="marquee-track" #marqueeTrack>
+
+            <!-- Duplicate 1 -->
+            <div class="marquee-content">
+                <div class="marquee-item" *ngFor="let img of marqueeLogos">
+                    <img [src]="img" alt="Instagram Reel" loading="lazy">
+                    <div class="play-icon">▶</div>
+                </div>
+            </div>
+
+            <!-- Duplicate 2 (For seamless infinite looping) -->
+            <div class="marquee-content">
+                <div class="marquee-item" *ngFor="let img of marqueeLogos">
+                    <img [src]="img" alt="Instagram Reel" loading="lazy">
+                    <div class="play-icon">▶</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>

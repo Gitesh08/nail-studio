@@ -1,0 +1,113 @@
+@import '../../../styles/mixins';
+
+.faq-section {
+    @include container;
+    padding: var(--spacing-xl) var(--spacing-md);
+}
+
+.faq-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.faq-title {
+    font-size: var(--text-4xl);
+    text-align: center;
+    margin-bottom: var(--spacing-xl);
+    font-weight: 500;
+}
+
+.faq-list {
+    border-top: 1px solid rgba(43, 41, 39, 0.1);
+}
+
+.faq-item {
+    border-bottom: 1px solid rgba(43, 41, 39, 0.1);
+
+    // Hide default marker
+    &>summary {
+        list-style: none;
+
+        &::-webkit-details-marker {
+            display: none;
+        }
+    }
+
+    &__question {
+        padding: var(--spacing-lg) 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        cursor: pointer;
+        font-size: var(--text-lg);
+        font-family: var(--font-primary);
+        font-weight: 400;
+        transition: color 0.3s ease;
+
+        &:hover {
+            color: var(--color-gold);
+        }
+    }
+
+    &__answer {
+        padding-bottom: var(--spacing-lg);
+        color: rgba(43, 41, 39, 0.7);
+        font-family: var(--font-primary);
+        font-size: var(--text-base);
+        line-height: 1.6;
+
+        // CSS animation for pure HTML details
+        animation: subtle-fade 0.4s ease-out forwards;
+    }
+
+    // Interactive Plus/Minus Icon using CSS
+    .faq-icon {
+        position: relative;
+        width: 14px;
+        height: 14px;
+        flex-shrink: 0;
+        margin-left: 1rem;
+
+        span {
+            position: absolute;
+            background-color: currentColor;
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .horizontal {
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            transform: translateY(-50%);
+        }
+
+        .vertical {
+            top: 0;
+            left: 50%;
+            width: 1px;
+            height: 100%;
+            transform: translateX(-50%);
+        }
+    }
+
+    // Open State (transforms + to -)
+    &[open] {
+        .faq-icon .vertical {
+            transform: translateX(-50%) rotate(90deg);
+            opacity: 0; // hide vertical to make a minus sign
+        }
+    }
+}
+
+@keyframes subtle-fade {
+    0% {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

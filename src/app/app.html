@@ -1,0 +1,18 @@
+<app-preloader></app-preloader>
+
+@if (!isAdminRoute()) {
+<app-navbar></app-navbar>
+}
+
+<main [ngClass]="{ 'route-transitioning': isTransitioning() }" [class.admin-main-wrapper]="isAdminRoute()">
+  <router-outlet></router-outlet>
+</main>
+
+@if (!isAdminRoute()) {
+<app-footer></app-footer>
+<app-booking-modal></app-booking-modal>
+<app-wax-seal></app-wax-seal>
+<app-whisper-toast></app-whisper-toast>
+}
+
+<app-custom-cursor></app-custom-cursor>

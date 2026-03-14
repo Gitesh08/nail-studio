@@ -1,0 +1,33 @@
+@if (config.enabledTuts().length > 0) {
+<section class="tutorials-section">
+    <div class="tut-container">
+
+        <div class="tut-header">
+            <h2 class="tut-title">Master the Craft</h2>
+            <p class="tut-desc">Step inside our world. Watch our experts demonstrate premium techniques, aftercare
+                routines, and the artistry behind Nail Studio.</p>
+        </div>
+
+        <div class="tut-grid">
+            @for (tut of config.enabledTuts(); track tut.id) {
+            <a [href]="tut.url" target="_blank" rel="noopener noreferrer" class="tut-card group">
+                <div class="tut-thumb-wrap">
+                    <img [src]="tut.thumbUrl" [alt]="tut.title" class="tut-thumb" loading="lazy">
+                    <div class="play-overlay">
+                        <i class="pi pi-play"></i>
+                    </div>
+                    @if (tut.duration) {
+                    <span class="duration-badge">{{ tut.duration }}</span>
+                    }
+                </div>
+                <div class="tut-info">
+                    <h3 class="tut-vid-title">{{ tut.title }}</h3>
+                    <span class="tut-watch-link">Watch on YouTube <i class="pi pi-arrow-right"></i></span>
+                </div>
+            </a>
+            }
+        </div>
+
+    </div>
+</section>
+}

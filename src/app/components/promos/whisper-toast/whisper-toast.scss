@@ -1,0 +1,96 @@
+@import '../../../../styles/mixins';
+
+.whisper-toast {
+    position: fixed;
+    bottom: var(--spacing-2xl);
+    right: var(--spacing-xl);
+    z-index: 990;
+    width: 100%;
+    max-width: 380px;
+
+    // Initial hidden state for GSAP
+    transform: translateY(120px);
+    opacity: 0;
+    pointer-events: none; // Disable clicks until fully revealed
+
+    @include lg {
+        right: 40px;
+    }
+
+    &__inner {
+        background: var(--color-bg);
+        border: 1px solid rgba(194, 166, 121, 0.4); // Gold subtle border
+        padding: var(--spacing-xl);
+        box-shadow: 0 20px 40px rgba(43, 41, 39, 0.08);
+        position: relative;
+        pointer-events: auto;
+
+        // The "cardstock" feel (no rounded corners for editorial look)
+    }
+
+    &__accent {
+        position: absolute;
+        top: -1px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 60px;
+        height: 2px;
+        background: var(--color-gold);
+    }
+
+    &__content {
+        h3 {
+            font-family: var(--font-primary);
+            font-size: var(--text-xl);
+            color: var(--color-text);
+            margin-bottom: var(--spacing-sm);
+            text-align: center;
+        }
+
+        p {
+            font-size: var(--text-sm);
+            color: rgba(43, 41, 39, 0.7);
+            text-align: center;
+            line-height: 1.6;
+            margin-bottom: var(--spacing-lg);
+        }
+    }
+
+    &__actions {
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-sm);
+
+        button {
+            width: 100%;
+            padding: var(--spacing-sm) 0;
+            font-family: var(--font-secondary);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-rsvp {
+            background: var(--color-text);
+            color: var(--color-bg);
+            border: 1px solid var(--color-text);
+
+            &:hover {
+                background: var(--color-gold);
+                border-color: var(--color-gold);
+            }
+        }
+
+        .btn-decline {
+            background: transparent;
+            border: none;
+            color: rgba(43, 41, 39, 0.4);
+
+            &:hover {
+                color: var(--color-text);
+            }
+        }
+    }
+}

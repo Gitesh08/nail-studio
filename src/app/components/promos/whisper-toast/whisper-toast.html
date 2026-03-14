@@ -1,0 +1,15 @@
+@if (config.whisperToast().enabled) {
+<div class="whisper-toast" #toastContainer>
+    <div class="whisper-toast__inner">
+        <div class="whisper-toast__accent"></div>
+        <div class="whisper-toast__content">
+            <h3>{{ config.whisperToast().heading }}</h3>
+            <p>{{ config.whisperToast().body }}</p>
+            <div class="whisper-toast__actions">
+                <button class="btn-rsvp" (click)="bookingState.open(); dismiss()">Accept Invitation</button>
+                <button class="btn-decline" (click)="dismiss()">Not Today</button>
+            </div>
+        </div>
+    </div>
+</div>
+}

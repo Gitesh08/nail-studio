@@ -1,0 +1,13 @@
+<section class="split-promo" [class.reverse]="reverseLayout" #promoContainer>
+
+    <div class="split-promo__content">
+        <h2 class="stagger-reveal">{{ title }}</h2>
+        <p class="stagger-reveal">{{ description }}</p>
+        <button appMagnetic class="btn-primary stagger-reveal" (click)="bookingState.open()">{{ buttonText }}</button>
+    </div>
+
+    <div class="split-promo__image-mask">
+        <img [src]="imageSrc" [alt]="imageAlt" class="parallax-img" #parallaxImg loading="lazy">
+    </div>
+
+</section>

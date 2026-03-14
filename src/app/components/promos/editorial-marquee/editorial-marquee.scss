@@ -1,0 +1,72 @@
+@import '../../../../styles/mixins';
+
+.editorial-marquee {
+    width: 100%;
+    background: var(--color-text);
+    color: var(--color-bg);
+    padding: 8px 0;
+    overflow: hidden;
+    position: relative;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+
+    &__track {
+        display: flex;
+        white-space: nowrap;
+
+        // Pause animation when the user interacts or reads the offer
+        &:hover {
+            .editorial-marquee__content {
+                animation-play-state: paused;
+            }
+        }
+    }
+
+    &__content {
+        display: flex;
+        white-space: nowrap;
+        animation: infiniteScroll 40s linear infinite;
+
+        span {
+            display: inline-flex;
+            align-items: center;
+            font-family: var(--font-secondary);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            font-weight: 500;
+            padding-right: var(--spacing-lg);
+
+            .divider {
+                color: var(--color-gold);
+                margin-left: var(--spacing-lg);
+                font-size: 8px;
+                animation: pulse 2s infinite;
+            }
+        }
+    }
+}
+
+@keyframes infiniteScroll {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-100%);
+    }
+}
+
+@keyframes pulse {
+    0% {
+        opacity: 0.3;
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0.3;
+    }
+}
